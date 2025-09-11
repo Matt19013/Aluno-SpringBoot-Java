@@ -1,8 +1,5 @@
 package com.example.demo.entity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.Date;
 
@@ -17,6 +14,9 @@ public class Aluno {
 //    private String bio;
     private String email;
     private String senha;
+
+    @OneToOne(mappedBy = "aluno", cascade = CascadeType.ALL)
+    private Endereco endereco;
 
     public Aluno() {
     }
@@ -78,7 +78,12 @@ public class Aluno {
         this.id = id;
     }
 
+    public Endereco getEndereco() {
+        return endereco;
+    }
 
-
-
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+        this.endereco = endereco;
+    }
 }
