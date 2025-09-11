@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("demo")
-
 public class DemoController {
 
     @GetMapping("/hello")
@@ -16,7 +15,7 @@ public class DemoController {
 
     @GetMapping("/bye")
     public String Bye(){
-        return "Bye, see you tomorrow!! ";
+        return "Bye, see you tomorrow.";
     }
 
 }

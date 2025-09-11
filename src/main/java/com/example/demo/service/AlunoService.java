@@ -3,7 +3,6 @@ package com.example.demo.service;
 import com.example.demo.dto.AlunoDTO;
 import com.example.demo.entity.Aluno;
 import com.example.demo.repository.AlunoRepository;
-import jakarta.persistence.Id;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,53 +15,43 @@ public class AlunoService {
     @Autowired
     private AlunoRepository alunoRepository;
 
-    public List<AlunoDTO> FindAllAlunos() {
+    public List<AlunoDTO> findAllAlunos(){
         return alunoRepository.findAll()
                 .stream()
                 .map(this::toDTO)
                 .toList();
     }
 
-    public Optional<AlunoDTO> FindAlunosbyID(Long id) {
+    public Optional<AlunoDTO> findAlunoById(Long id){
         return alunoRepository.findById(id)
                 .map(this::toDTO);
     }
 
-    public AlunoDTO saveAluno(Aluno aluno) {
-        Aluno salvo = alunoRepository.save(aluno);
-        return toDTO(salvo);
+    public AlunoDTO saveAluno(Aluno aluno){
+        Aluno alunoSaved = alunoRepository.save(aluno);
+        return toDTO(alunoSaved);
     }
 
-    public void DeleteAluno(Long id) {
+    public void deleteAluno(Long id){
         alunoRepository.deleteById(id);
     }
 
-    public AlunoDTO UpdateAluno(Long id, Aluno UpdateAluno) {
+    public AlunoDTO updateAluno(Long id, Aluno updateAluno){
         return alunoRepository.findById(id)
                 .map(aluno -> {
-                    aluno.setNome(UpdateAluno.getNome());
-                    aluno.setEmail(UpdateAluno.getEmail());
-                    aluno.setDataNascimento(UpdateAluno.getDataNascimento());
-                    aluno.setSenha(UpdateAluno.getSenha());
+                    aluno.setNome(updateAluno.getNome());
+                    aluno.setEmail(updateAluno.getEmail());
+                    aluno.setDataNasc(updateAluno.getDataNasc());
+                    aluno.setSenha(updateAluno.getSenha());
 
-                    Aluno salvo = alunoRepository.save(aluno);
-                    return toDTO(salvo);
-                }).orElseThrow(() -> new RuntimeException("Aluno não existe"));
+                    Aluno alunoSaved = alunoRepository.save(aluno);
+                    return toDTO(alunoSaved);
+                }).orElseThrow(() -> new RuntimeException("Aluno não existe!"));
     }
 
-    private AlunoDTO toDTO(Aluno aluno) {
-        return new AlunoDTO(aluno.getId(), aluno.getNome(), aluno.getEmail());
+    // Mapper
+    private AlunoDTO toDTO(Aluno aluno){
+        return new AlunoDTO(aluno.getId(), aluno.getNome(), aluno.getEmail(), aluno.getEndereco());
     }
+
 }
-//
-//    }    public AlunoDTO criarAlunoDTO(AlunoDTO dto){
-//        Aluno salvo = alunoRepository.save(toEntity(dto));
-//    return toDTO(salvo);
-//    }
-//    public AlunoDTO BuscarPorIDDTO(long id){
-//        return alunoRepository.findById(id)
-//                .map(this::toDTO)
-//                .orElse(null);
-//   }
-//
-//}

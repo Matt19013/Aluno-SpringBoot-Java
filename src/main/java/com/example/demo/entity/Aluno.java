@@ -1,33 +1,41 @@
 package com.example.demo.entity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+
+import jakarta.persistence.*;
 
 import java.util.Date;
 
 @Entity
 public class Aluno {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
-    private Date dataNascimento;
-//    private String bio;
+    private Date dataNasc;
     private String email;
     private String senha;
+
+    @OneToOne(mappedBy = "aluno", cascade = CascadeType.ALL)
+    private Endereco endereco;
 
     public Aluno() {
     }
 
-    public Aluno(Long id, String nome, Date dataNascimento/*, String bio*/, String email, String senha) {
+    public Aluno(Long id, String nome, Date dataNasc, String email, String senha) {
         this.id = id;
         this.nome = nome;
-        this.dataNascimento = dataNascimento;
-//        this.bio = bio;
+        this.dataNasc = dataNasc;
         this.email = email;
         this.senha = senha;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -38,21 +46,13 @@ public class Aluno {
         this.nome = nome;
     }
 
-    public Date getDataNascimento() {
-        return dataNascimento;
+    public Date getDataNasc() {
+        return dataNasc;
     }
 
-    public void setDataNascimento(Date dataNascimento) {
-        this.dataNascimento = dataNascimento;
+    public void setDataNasc(Date dataNasc) {
+        this.dataNasc = dataNasc;
     }
-
-//    public String getBio() {
-//        return bio;
-//    }
-//
-//    public void setBio(String bio) {
-//        this.bio = bio;
-//    }
 
     public String getEmail() {
         return email;
@@ -70,15 +70,11 @@ public class Aluno {
         this.senha = senha;
     }
 
-    public Long getId() {
-        return id;
+    public Endereco getEndereco() {
+        return endereco;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
     }
-
-
-
-
 }
